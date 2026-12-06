@@ -1,0 +1,118 @@
+{
+  "source_commit": "7ed8bf3938400aad3af96c067dc95880d7bb1a73",
+  "mlflow_commit_tag_verified_for_every_run": "mlflow.source.git.commit",
+  "experiment": "customer-churn",
+  "registry_model": "customer-churn-model",
+  "scope": "Повтор фиксированного протокола в отдельном локальном клоне с пустым Registry. Версии и run ID в этом файле относятся к воспроизведению.",
+  "dataset": "IBM Telco Customer Churn",
+  "dataset_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "random_state": 1743,
+  "eval_version": "1.0",
+  "features_version": "1.0",
+  "features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "Contract",
+    "InternetService",
+    "PaymentMethod",
+    "TechSupport",
+    "OnlineSecurity"
+  ],
+  "oof_f1_gate": 0.6,
+  "evaluation_artifacts_matching_commit": [
+    "artifacts/metrics.json",
+    "artifacts/eval_results.json",
+    "artifacts/experiment_2/metrics.json",
+    "artifacts/experiment_2/eval_results.json",
+    "artifacts/threshold_035/metrics.json",
+    "artifacts/threshold_035/eval_results.json",
+    "artifacts/split_indices.json"
+  ],
+  "fitted_model_files_matching_historical_sha256": 3,
+  "runs": [
+    {
+      "model": "baseline-logistic-regression",
+      "mlflow_run_id": "d44b2c47e58a45bea7eb62ca6ed0c9a3",
+      "registry_version": 1,
+      "classifier": "LogisticRegression",
+      "parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 1000,
+        "n_jobs": null,
+        "random_state": 1743,
+        "solver": "lbfgs"
+      },
+      "classification_threshold": 0.5,
+      "f1": {
+        "oof": 0.5860775323051272,
+        "validation": 0.5896414342629482,
+        "test": 0.5472061657032755,
+        "eval": 0.4
+      }
+    },
+    {
+      "model": "candidate-logistic-regression-balanced",
+      "mlflow_run_id": "44b013c72be4470d903382c1b684aee4",
+      "registry_version": 2,
+      "classifier": "LogisticRegression",
+      "parameters": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "n_jobs": null,
+        "random_state": 1743,
+        "solver": "lbfgs"
+      },
+      "classification_threshold": 0.6,
+      "f1": {
+        "oof": 0.6364846870838882,
+        "validation": 0.6536144578313253,
+        "test": 0.6102719033232629,
+        "eval": 0.4
+      }
+    },
+    {
+      "model": "alternative-random-forest",
+      "mlflow_run_id": "17c787ed856b4d4e91bde1888d2632c2",
+      "registry_version": null,
+      "classifier": "RandomForestClassifier",
+      "parameters": {
+        "class_weight": null,
+        "min_samples_leaf": 2,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "random_state": 1743
+      },
+      "classification_threshold": 0.5,
+      "f1": {
+        "oof": 0.5572096980008507,
+        "validation": 0.5893909626719057,
+        "test": 0.499009900990099,
+        "eval": 0.5
+      }
+    },
+    {
+      "model": "logistic-threshold-035",
+      "mlflow_run_id": "45b39e95c100486c87e1a264c983842f",
+      "registry_version": 3,
+      "classifier": "LogisticRegression",
+      "parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 1000,
+        "n_jobs": null,
+        "random_state": 1743,
+        "solver": "lbfgs"
+      },
+      "classification_threshold": 0.35,
+      "f1": {
+        "oof": 0.6353646353646354,
+        "validation": 0.649546827794562,
+        "test": 0.6139817629179332,
+        "eval": 0.4
+      }
+    }
+  ]
+}

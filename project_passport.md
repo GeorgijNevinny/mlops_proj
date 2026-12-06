@@ -18,14 +18,16 @@
 
 ## 4. MLflow, Registry и лог запроса
 
+Первый коммит, использованный для воспроизведения, — `7ed8bf3938400aad3af96c067dc95880d7bb1a73`. Идентификаторы исходной демонстрации и отдельного проверочного эксперимента приведены по строкам одной модели. [Подтверждение воспроизводимости](artifacts/git_lineage.json)
+
 В исходном experiment `customer-churn` (ID `1`) четыре run. Три версии зарегистрированы под именем `customer-churn-model`. При восстановлении в пустой базе MLflow присвоит свои run ID. [Снимок реестра](artifacts/mlflow_registry.json)
 
-| Модель | Run ID исходной демонстрации | Registry |
-|---|---|---|
-| Baseline Logistic Regression | `e09b9bd90d0f41a4a5657da2a778899d` | 1, выпуск заблокирован |
-| Logistic Regression balanced | `da65dd6ffa314d6188d1341b6aa62585` | 2, активна |
-| Исходный Random Forest | `e2bfd21cb95f4dd3b1b1d3af7e9b5553` | Только Tracking |
-| Baseline с порогом 0,35 | `25174fad575a423593265f238e5a2247` | 3, участвовала в откате |
+| Модель | Run ID исходной демонстрации | Run ID воспроизведения | Registry |
+|---|---|---|---|
+| Baseline Logistic Regression | `e09b9bd90d0f41a4a5657da2a778899d` | `d44b2c47e58a45bea7eb62ca6ed0c9a3` | 1, выпуск заблокирован |
+| Logistic Regression balanced | `da65dd6ffa314d6188d1341b6aa62585` | `44b013c72be4470d903382c1b684aee4` | 2, активна |
+| Исходный Random Forest | `e2bfd21cb95f4dd3b1b1d3af7e9b5553` | `17c787ed856b4d4e91bde1888d2632c2` | Только Tracking |
+| Baseline с порогом 0,35 | `25174fad575a423593265f238e5a2247` | `45b39e95c100486c87e1a264c983842f` | 3, участвовала в откате |
 
 Run связывает параметры и seed, метрики, результаты eval, конфигурацию модели и индексы выборок с PyFunc-моделью. Пример связи прогноза с журналом: запрос `eb07c32e-a371-47b5-90a6-d1c5488cbe07` получил HTTP 200 и класс 0 от версии 2. Тот же ID, класс, версия и задержка 7,83 мс видны в JSON-логе локального API. [Ответ API](artifacts/api_smoke.json) · [Журнал этого запроса](artifacts/api_smoke_logs.json)
 
