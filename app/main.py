@@ -5,10 +5,11 @@ import time
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from pipeline.config import SAMPLE
 from app.model import load_active_model, predict
@@ -99,7 +100,7 @@ class RequestMiddleware:
                 response = JSONResponse({"detail": "Internal server error", "request_id": request_id}, status_code=500)
                 await response(scope, receive, send_with_id)
         finally:
-            endpoint = scope.get("path") if scope.get("path") in {"/predict", "/health", "/version", "/docs", "/openapi.json"} else "/other"
+            endpoint = scope.get("path") if scope.get("path") in {"/", "/predict", "/health", "/version", "/docs", "/openapi.json"} else "/other"
             metadata = getattr(app.state, "metadata", None)
             method = scope["method"] if scope["method"] in {"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"} else "OTHER"
             logger.log(max(logger.level, logging.DEBUG), json.dumps({
@@ -112,6 +113,11 @@ class RequestMiddleware:
 
 
 app.add_middleware(RequestMiddleware)
+
+
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(Path(__file__).with_name("index.html"), media_type="text/html")
 
 
 @app.exception_handler(RequestValidationError)

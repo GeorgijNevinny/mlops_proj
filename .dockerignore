@@ -3,6 +3,7 @@
 !requirements-container.txt
 !app/
 !app/*.py
+!app/index.html
 !pipeline/
 !pipeline/config.py
 !pipeline/train.py

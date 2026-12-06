@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прогнозирование оттока клиентов</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #242824;
+      background: #f5f5f2;
+      line-height: 1.5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1160px; margin: auto; padding: 48px 32px; }
+    header {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+      border-bottom: 1px solid #c9cdc6; padding-bottom: 24px; margin-bottom: 32px;
+    }
+    h1 { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; letter-spacing: -.035em; margin: 0; }
+    h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.02em; margin: 0 0 24px; }
+    a { color: #454c46; font-size: 14px; text-underline-offset: 3px; white-space: nowrap; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(240px, 1fr); gap: 24px; align-items: start; }
+    form, .result { padding: clamp(20px, 3vw, 32px); background: white; border: 1px solid #d5d8d1; border-radius: 8px; }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 550; }
+    input, select {
+      width: 100%; height: 44px; border: 1px solid #aeb5ac; border-radius: 5px;
+      padding: 0 10px; font: inherit; font-weight: 400; color: inherit; background: #fff;
+    }
+    :focus-visible { outline: 2px solid #405648; outline-offset: 3px; }
+    small, .muted, dt { color: #545d55; }
+    small { font-size: 12px; font-weight: 400; }
+    button {
+      margin-top: 26px; padding: 12px 20px; border: 0; border-radius: 5px;
+      font: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #2e3931; cursor: pointer;
+    }
+    button:hover { background: #202a23; }
+    button:disabled { opacity: .7; cursor: wait; }
+    p, dl { margin: 0; }
+    .probability { font-size: clamp(36px, 4vw, 52px); font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .details { border-top: 1px solid #d5d8d1; margin-top: 18px; padding-top: 14px; }
+    .details div { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; font-size: 14px; }
+    dd { margin: 0; font-weight: 600; text-align: right; }
+    #error { color: #893b32; }
+    @media (max-width: 780px) {
+      main { padding: 28px 18px; }
+      header { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+      .layout { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 520px) {
+      .fields { grid-template-columns: 1fr; gap: 16px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Прогнозирование оттока клиентов</h1>
+      <a href="/docs">Документация API</a>
+    </header>
+    <div class="layout">
+      <form id="form">
+        <h2>Параметры клиента</h2>
+        <fieldset id="controls" aria-label="Параметры клиента">
+          <div class="fields">
+            <label>Срок обслуживания, мес.
+              <input name="tenure" type="number" min="0" max="72" step="1" value="12" required>
+            </label>
+            <label>Тип договора
+              <select name="Contract">
+                <option value="Month-to-month">Помесячный</option>
+                <option value="One year">На один год</option>
+                <option value="Two year">На два года</option>
+              </select>
+            </label>
+            <label>Ежемесячный платёж
+              <input name="MonthlyCharges" type="number" min="0" step="any" value="55" required>
+            </label>
+            <label>Общая сумма начислений
+              <input name="TotalCharges" type="number" min="0" step="any" value="600" aria-describedby="total-help">
+              <small id="total-help">Можно оставить пустым.</small>
+            </label>
+            <label>Способ оплаты
+              <select name="PaymentMethod">
+                <option value="Mailed check">Чек по почте</option>
+                <option value="Electronic check">Электронный чек</option>
+                <option value="Bank transfer (automatic)">Автоплатёж со счёта</option>
+                <option value="Credit card (automatic)">Автоплатёж с карты</option>
+              </select>
+            </label>
+            <label>Интернет-подключение
+              <select name="InternetService">
+                <option value="DSL">DSL</option>
+                <option value="Fiber optic">Оптоволокно</option>
+                <option value="No">Без интернета</option>
+              </select>
+            </label>
+            <label>Техническая поддержка
+              <select name="TechSupport">
+                <option value="No">Не подключена</option>
+                <option value="Yes">Подключена</option>
+                <option value="No internet service">Без интернета</option>
+              </select>
+            </label>
+            <label>Онлайн-защита
+              <select name="OnlineSecurity">
+                <option value="No">Не подключена</option>
+                <option value="Yes">Подключена</option>
+                <option value="No internet service">Без интернета</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit">Рассчитать риск оттока</button>
+        </fieldset>
+      </form>
+      <section class="result" aria-labelledby="result-title">
+        <h2 id="result-title">Прогноз</h2>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="status" class="muted">Укажите параметры клиента и нажмите «Рассчитать риск оттока».</p>
+          <p id="error" hidden></p>
+          <div id="result" hidden>
+            <p class="muted">Вероятность оттока</p>
+            <p class="probability" id="probability"></p>
+            <p id="classification"></p>
+            <dl class="details">
+              <div><dt>Порог классификации</dt><dd id="threshold"></dd></div>
+              <div><dt>Версия модели</dt><dd id="version"></dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const form = document.getElementById('form');
+    const controls = document.getElementById('controls');
+    const statusText = document.getElementById('status');
+    const errorText = document.getElementById('error');
+    const result = document.getElementById('result');
+    const percent = new Intl.NumberFormat('ru-RU', { style: 'percent', maximumFractionDigits: 2 });
+
+    form.addEventListener('input', () => {
+      if (!result.hidden || !errorText.hidden) {
+        result.hidden = true;
+        errorText.hidden = true;
+        statusText.hidden = false;
+        statusText.textContent = 'Параметры изменились. Рассчитайте прогноз ещё раз.';
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (controls.disabled) return;
+      const data = Object.fromEntries(new FormData(form));
+      for (const input of form.querySelectorAll('input[type="number"]')) {
+        data[input.name] = input.value === '' ? null : input.valueAsNumber;
+      }
+      controls.disabled = true;
+      result.hidden = true;
+      errorText.hidden = true;
+      statusText.textContent = 'Выполняется расчёт…';
+      statusText.hidden = false;
+
+      try {
+        const response = await fetch('/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!response.ok) {
+          if (response.status === 422) throw new Error('Проверьте значения полей и повторите расчёт.');
+          if (response.status === 503) throw new Error('Модель временно недоступна. Повторите расчёт позже.');
+          throw new Error('Сервису не удалось выполнить расчёт. Попробуйте ещё раз.');
+        }
+        const prediction = await response.json();
+        document.getElementById('probability').textContent = percent.format(prediction.churn_probability);
+        document.getElementById('classification').textContent = prediction.churn === 1
+          ? 'Прогнозируется отток' : 'Отток не прогнозируется';
+        document.getElementById('threshold').textContent = percent.format(prediction.classification_threshold);
+        document.getElementById('version').textContent = prediction.model_version;
+        result.hidden = false;
+      } catch (error) {
+        errorText.textContent = error instanceof TypeError
+          ? 'Нет связи с сервисом. Проверьте подключение и повторите расчёт.' : error.message;
+        errorText.hidden = false;
+      } finally {
+        statusText.hidden = true;
+        controls.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
