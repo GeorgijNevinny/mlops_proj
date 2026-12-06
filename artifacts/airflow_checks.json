@@ -1,0 +1,86 @@
+{
+  "dag_id": "customer_churn_pipeline",
+  "scenarios": [
+    {
+      "scenario": "A",
+      "dag_run_id": "manual__2026-12-05T11:41:18+00:00",
+      "version": "1",
+      "dag_state": "failed",
+      "tasks": {
+        "evaluate": "success",
+        "prepare": "success",
+        "publish": "upstream_failed",
+        "validate": "failed"
+      },
+      "exit_code": 1,
+      "validation_status": "FAIL",
+      "reason": "OOF F1 0.5860775323051272 is below 0.6",
+      "manifest_sha256_before": "0a875cac3407e944ff64e4db34884d5a0aca6c5cffb5a8eae14639abcdf11fbf",
+      "manifest_sha256_after": "0a875cac3407e944ff64e4db34884d5a0aca6c5cffb5a8eae14639abcdf11fbf",
+      "publish_status": "not_executed"
+    },
+    {
+      "scenario": "B",
+      "dag_run_id": "manual__2026-12-05T11:41:19+00:00",
+      "version": "2",
+      "dag_state": "success",
+      "tasks": {
+        "evaluate": "success",
+        "prepare": "success",
+        "publish": "success",
+        "validate": "success"
+      },
+      "exit_code": 0,
+      "validation_status": "PASS",
+      "reason": "OOF F1 0.6364846870838882 meets 0.6",
+      "manifest_sha256_before": "0a875cac3407e944ff64e4db34884d5a0aca6c5cffb5a8eae14639abcdf11fbf",
+      "manifest_sha256_after": "0a875cac3407e944ff64e4db34884d5a0aca6c5cffb5a8eae14639abcdf11fbf",
+      "publish_status": "unchanged"
+    },
+    {
+      "scenario": "C",
+      "dag_run_id": "manual__2026-12-05T11:41:20+00:00",
+      "version": "2",
+      "dag_state": "success",
+      "tasks": {
+        "evaluate": "success",
+        "prepare": "success",
+        "publish": "success",
+        "validate": "success"
+      },
+      "exit_code": 0,
+      "validation_status": "PASS",
+      "reason": "OOF F1 0.6364846870838882 meets 0.6",
+      "manifest_sha256_before": "0a875cac3407e944ff64e4db34884d5a0aca6c5cffb5a8eae14639abcdf11fbf",
+      "manifest_sha256_after": "0a875cac3407e944ff64e4db34884d5a0aca6c5cffb5a8eae14639abcdf11fbf",
+      "publish_status": "unchanged"
+    },
+    {
+      "scenario": "D",
+      "dag_run_id": "manual__2026-12-05T11:41:21+00:00",
+      "version": "1",
+      "dag_state": "failed",
+      "tasks": {
+        "evaluate": "success",
+        "prepare": "success",
+        "publish": "upstream_failed",
+        "validate": "failed"
+      },
+      "exit_code": 1,
+      "validation_status": "FAIL",
+      "reason": "OOF F1 0.5860775323051272 is below 0.6",
+      "manifest_sha256_before": "0a875cac3407e944ff64e4db34884d5a0aca6c5cffb5a8eae14639abcdf11fbf",
+      "manifest_sha256_after": "0a875cac3407e944ff64e4db34884d5a0aca6c5cffb5a8eae14639abcdf11fbf",
+      "publish_status": "not_executed"
+    }
+  ],
+  "manifest": {
+    "model_name": "customer-churn-model",
+    "model_version": "2",
+    "mlflow_run_id": "da65dd6ffa314d6188d1341b6aa62585",
+    "classification_threshold": 0.6,
+    "oof_f1": 0.6364846870838882,
+    "quality_gate_f1": 0.6,
+    "released_at_utc": "2026-12-05T11:33:46.467302+00:00"
+  }
+}

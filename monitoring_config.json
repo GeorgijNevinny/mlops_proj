@@ -1,0 +1,6 @@
+{
+  "successful_predict_p95_max_ms": 100.0,
+  "predict_5xx_rate_max": 0.01,
+  "labeled_f1_min": 0.60,
+  "purpose": "Демонстрационные учебные пороги, не бизнес-SLA"
+}

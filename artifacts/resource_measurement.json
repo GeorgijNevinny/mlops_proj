@@ -1,0 +1,8 @@
+{
+  "image_size_bytes": 831129211,
+  "package_size_bytes": 88552,
+  "example_json_bytes": 194,
+  "container_memory": "196.6MiB / 4.801GiB",
+  "container_cpu_percent": "1.08%",
+  "measurement": "docker stats --no-stream после последовательных запросов; не пиковая нагрузка"
+}

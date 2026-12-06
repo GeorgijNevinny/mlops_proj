@@ -1,0 +1,32 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt 'httpx==0.28.1'
+          python -m pip check
+      - name: Restore data, models and registry
+        run: |
+          python -m pipeline.download
+          python -m pipeline.train
+          python -m pipeline.experiment_2
+          python -m pipeline.register_mlflow
+      - name: Verify quality gate and local release
+        run: python -m pipeline.ci_quality
+      - name: Export model
+        run: python -m pipeline.export_model
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Build Docker image
+        run: docker build -t mlops-churn-api:ci .

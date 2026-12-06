@@ -1,0 +1,23 @@
+{
+  "total_requests": 52,
+  "service_requests": 2,
+  "predict_requests": 50,
+  "predict_success": 40,
+  "predict_4xx": 10,
+  "predict_5xx": 0,
+  "predict_5xx_rate": 0.0,
+  "successful_predict_latency_ms": {
+    "mean": 9.5575,
+    "p95": 15.158499999999986
+  },
+  "predict_requests_by_model_version": {
+    "2": 50
+  },
+  "warnings": [],
+  "thresholds": {
+    "successful_predict_p95_max_ms": 100.0,
+    "predict_5xx_rate_max": 0.01,
+    "labeled_f1_min": 0.6,
+    "purpose": "Демонстрационные учебные пороги, не бизнес-SLA"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "experiment_name": "customer-churn",
+  "experiment_id": "1",
+  "model_name": "customer-churn-model",
+  "runs": {
+    "baseline-logistic-regression": {
+      "run_id": "e09b9bd90d0f41a4a5657da2a778899d",
+      "role": "baseline",
+      "classification_threshold": 0.5,
+      "oof_f1": 0.5860775323051272,
+      "model_version": 1
+    },
+    "candidate-logistic-regression-balanced": {
+      "run_id": "da65dd6ffa314d6188d1341b6aa62585",
+      "role": "candidate",
+      "classification_threshold": 0.6,
+      "oof_f1": 0.6364846870838882,
+      "model_version": 2
+    },
+    "alternative-random-forest": {
+      "run_id": "e2bfd21cb95f4dd3b1b1d3af7e9b5553",
+      "role": "alternative",
+      "classification_threshold": 0.5,
+      "oof_f1": 0.5572096980008507
+    },
+    "logistic-threshold-035": {
+      "run_id": "25174fad575a423593265f238e5a2247",
+      "role": "rollback_candidate",
+      "classification_threshold": 0.35,
+      "oof_f1": 0.6353646353646354,
+      "model_version": 3
+    }
+  }
+}

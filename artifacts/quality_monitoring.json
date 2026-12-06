@@ -1,0 +1,25 @@
+{
+  "source": "previously viewed test set, not independent",
+  "request_ids": "synthetic; no customer inputs",
+  "model_version": "2",
+  "matching": {
+    "predictions_without_label": 0,
+    "labels_without_prediction": 0
+  },
+  "actual": {
+    "count": 1055,
+    "positive_labels": 280,
+    "f1": 0.6102719033232629,
+    "precision": 0.5287958115183246,
+    "recall": 0.7214285714285714,
+    "warning": null
+  },
+  "simulation_all_predictions_zero": {
+    "count": 1055,
+    "positive_labels": 280,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "warning": "F1 ниже учебного порога"
+  }
+}

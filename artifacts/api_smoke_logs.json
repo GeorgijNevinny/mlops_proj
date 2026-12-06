@@ -1,0 +1,57 @@
+[
+  {
+    "timestamp": "2026-12-06T08:46:58.894496+00:00",
+    "request_id": "e87a349c-5927-455d-9564-450f96c81f17",
+    "method": "GET",
+    "endpoint": "/health",
+    "status_code": 200,
+    "latency_ms": 17.1,
+    "model_version": "2"
+  },
+  {
+    "timestamp": "2026-12-06T08:46:58.896178+00:00",
+    "request_id": "071c8af5-bf4b-4393-a33a-412e58077035",
+    "method": "GET",
+    "endpoint": "/health",
+    "status_code": 200,
+    "latency_ms": 0.51,
+    "model_version": "2"
+  },
+  {
+    "timestamp": "2026-12-06T08:46:58.897526+00:00",
+    "request_id": "4b5d8ae0-aa39-4fa1-a18a-1091f46707b3",
+    "method": "GET",
+    "endpoint": "/version",
+    "status_code": 200,
+    "latency_ms": 0.71,
+    "model_version": "2"
+  },
+  {
+    "timestamp": "2026-12-06T08:46:58.906089+00:00",
+    "request_id": "eb07c32e-a371-47b5-90a6-d1c5488cbe07",
+    "method": "POST",
+    "endpoint": "/predict",
+    "status_code": 200,
+    "latency_ms": 7.83,
+    "prediction": 0,
+    "model_version": "2"
+  },
+  {
+    "timestamp": "2026-12-06T08:46:58.907284+00:00",
+    "request_id": "2f33d455-0c97-43f6-9ffc-91c03affbb8c",
+    "method": "POST",
+    "endpoint": "/predict",
+    "status_code": 422,
+    "latency_ms": 0.45,
+    "model_version": "2"
+  },
+  {
+    "timestamp": "2026-12-06T08:46:58.908173+00:00",
+    "request_id": "aeb6392e-104d-4796-a809-ce24d3cfc5d9",
+    "method": "GET",
+    "endpoint": "/docs",
+    "status_code": 200,
+    "latency_ms": 0.19,
+    "model_version": "2"
+  }
+]

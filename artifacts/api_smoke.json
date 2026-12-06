@@ -1,0 +1,47 @@
+{
+  "health": {
+    "status_code": 200,
+    "request_id": "071c8af5-bf4b-4393-a33a-412e58077035",
+    "body": {
+      "status": "ready",
+      "request_id": "071c8af5-bf4b-4393-a33a-412e58077035"
+    }
+  },
+  "version": {
+    "status_code": 200,
+    "request_id": "4b5d8ae0-aa39-4fa1-a18a-1091f46707b3",
+    "body": {
+      "model_name": "customer-churn-model",
+      "model_version": "2",
+      "mlflow_run_id": "da65dd6ffa314d6188d1341b6aa62585",
+      "classification_threshold": 0.6,
+      "api_version": "1.0.0",
+      "git_commit": null,
+      "request_id": "4b5d8ae0-aa39-4fa1-a18a-1091f46707b3"
+    }
+  },
+  "predict": {
+    "status_code": 200,
+    "request_id": "eb07c32e-a371-47b5-90a6-d1c5488cbe07",
+    "body": {
+      "churn": 0,
+      "churn_probability": 0.5933133531959368,
+      "classification_threshold": 0.6,
+      "model_version": "2",
+      "request_id": "eb07c32e-a371-47b5-90a6-d1c5488cbe07"
+    }
+  },
+  "invalid": {
+    "status_code": 422,
+    "request_id": "2f33d455-0c97-43f6-9ffc-91c03affbb8c",
+    "body": {
+      "detail": "Invalid request",
+      "request_id": "2f33d455-0c97-43f6-9ffc-91c03affbb8c"
+    }
+  },
+  "docs": {
+    "status_code": 200,
+    "request_id": "aeb6392e-104d-4796-a809-ce24d3cfc5d9",
+    "body": "Swagger UI HTML"
+  }
+}

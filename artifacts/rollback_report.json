@@ -1,0 +1,160 @@
+{
+  "initial_version_response": {
+    "status_code": 200,
+    "body": {
+      "model_name": "customer-churn-model",
+      "model_version": "2",
+      "mlflow_run_id": "da65dd6ffa314d6188d1341b6aa62585",
+      "classification_threshold": 0.6,
+      "api_version": "1.0.0",
+      "git_commit": null,
+      "request_id": "51d0cb42-18fe-467a-9596-ff0351cbc4a7"
+    }
+  },
+  "new_version_smoke": {
+    "http": {
+      "health": {
+        "status_code": 200,
+        "request_id": "2e70b1e0-11a5-4847-9be4-d7d397a77dd8",
+        "body": {
+          "status": "ready",
+          "request_id": "2e70b1e0-11a5-4847-9be4-d7d397a77dd8"
+        }
+      },
+      "version": {
+        "status_code": 200,
+        "request_id": "7f46a268-b8a6-4718-ab80-f73541cc81dd",
+        "body": {
+          "model_name": "customer-churn-model",
+          "model_version": "3",
+          "mlflow_run_id": "25174fad575a423593265f238e5a2247",
+          "classification_threshold": 0.35,
+          "api_version": "1.0.0",
+          "git_commit": null,
+          "request_id": "7f46a268-b8a6-4718-ab80-f73541cc81dd"
+        }
+      },
+      "predict": {
+        "status_code": 200,
+        "request_id": "efecbfa0-e13c-4398-a3e7-21e3e6655b26",
+        "body": {
+          "churn": 0,
+          "churn_probability": 0.3462921665470365,
+          "classification_threshold": 0.35,
+          "model_version": "3",
+          "request_id": "efecbfa0-e13c-4398-a3e7-21e3e6655b26"
+        }
+      },
+      "invalid": {
+        "status_code": 422,
+        "request_id": "36c3959c-9119-4aca-99bd-1c31ae68bb3c",
+        "body": {
+          "detail": "Invalid request",
+          "request_id": "36c3959c-9119-4aca-99bd-1c31ae68bb3c"
+        }
+      },
+      "docs": {
+        "status_code": 200,
+        "request_id": "21a1e0f6-1897-49ee-8d10-640d9cf18efe",
+        "body": "Swagger UI HTML"
+      }
+    },
+    "local_probability": 0.3462921665470365,
+    "inference_matches": true
+  },
+  "restored_version_smoke": {
+    "http": {
+      "health": {
+        "status_code": 200,
+        "request_id": "69f1966b-39ad-4110-a207-9b1f4515f200",
+        "body": {
+          "status": "ready",
+          "request_id": "69f1966b-39ad-4110-a207-9b1f4515f200"
+        }
+      },
+      "version": {
+        "status_code": 200,
+        "request_id": "489dd2cf-0ffa-4b93-8e73-7dfbf4f22883",
+        "body": {
+          "model_name": "customer-churn-model",
+          "model_version": "2",
+          "mlflow_run_id": "da65dd6ffa314d6188d1341b6aa62585",
+          "classification_threshold": 0.6,
+          "api_version": "1.0.0",
+          "git_commit": null,
+          "request_id": "489dd2cf-0ffa-4b93-8e73-7dfbf4f22883"
+        }
+      },
+      "predict": {
+        "status_code": 200,
+        "request_id": "f6873cde-e57d-425a-b5b8-370a208d3a13",
+        "body": {
+          "churn": 0,
+          "churn_probability": 0.5933133531959368,
+          "classification_threshold": 0.6,
+          "model_version": "2",
+          "request_id": "f6873cde-e57d-425a-b5b8-370a208d3a13"
+        }
+      },
+      "invalid": {
+        "status_code": 422,
+        "request_id": "54cd04e3-31ff-4562-88d1-b03a4545f685",
+        "body": {
+          "detail": "Invalid request",
+          "request_id": "54cd04e3-31ff-4562-88d1-b03a4545f685"
+        }
+      },
+      "docs": {
+        "status_code": 200,
+        "request_id": "d4c049f3-e9fc-4740-9f88-86b03477b8c0",
+        "body": "Swagger UI HTML"
+      }
+    },
+    "local_probability": 0.5933133531959368,
+    "inference_matches": true
+  },
+  "quality_incident": {
+    "type": "simulation",
+    "result": {
+      "count": 1055,
+      "positive_labels": 280,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "warning": "F1 ниже учебного порога"
+    }
+  },
+  "rollback": {
+    "previous_version": "3",
+    "restored_version": "2",
+    "reason": "Учебная симуляция ухудшения качества",
+    "timestamp_utc": "2026-12-05T12:12:36.430511+00:00",
+    "restored_run_id": "da65dd6ffa314d6188d1341b6aa62585"
+  },
+  "released_versions": [
+    "2",
+    "3"
+  ],
+  "baseline_attempt": {
+    "version": "1",
+    "exit_code": 1,
+    "blocked": true,
+    "manifest_unchanged": true
+  },
+  "final_manifest": {
+    "model_name": "customer-churn-model",
+    "model_version": "2",
+    "mlflow_run_id": "da65dd6ffa314d6188d1341b6aa62585",
+    "classification_threshold": 0.6,
+    "oof_f1": 0.6364846870838882,
+    "quality_gate_f1": 0.6,
+    "released_at_utc": "2026-12-05T11:33:46.467302+00:00",
+    "rollback": {
+      "previous_version": "3",
+      "restored_version": "2",
+      "reason": "Учебная симуляция ухудшения качества",
+      "timestamp_utc": "2026-12-05T12:12:36.430511+00:00",
+      "restored_run_id": "da65dd6ffa314d6188d1341b6aa62585"
+    }
+  }
+}

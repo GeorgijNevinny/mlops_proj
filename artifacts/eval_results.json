@@ -1,0 +1,122 @@
+{
+  "eval-01": {
+    "category": "ordinary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-02": {
+    "category": "ordinary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-03": {
+    "category": "ordinary",
+    "expected": 1,
+    "baseline": 0,
+    "candidate": 1
+  },
+  "eval-04": {
+    "category": "ordinary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-05": {
+    "category": "ordinary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-06": {
+    "category": "ordinary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-07": {
+    "category": "ordinary",
+    "expected": 1,
+    "baseline": 1,
+    "candidate": 0
+  },
+  "eval-08": {
+    "category": "ordinary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-09": {
+    "category": "ordinary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-10": {
+    "category": "ordinary",
+    "expected": 1,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-11": {
+    "category": "ordinary",
+    "expected": 0,
+    "baseline": 1,
+    "candidate": 0
+  },
+  "eval-12": {
+    "category": "ordinary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-13": {
+    "category": "boundary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-14": {
+    "category": "boundary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-15": {
+    "category": "boundary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-16": {
+    "category": "boundary",
+    "expected": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "eval-17": {
+    "category": "invalid",
+    "expected": "validation_error",
+    "baseline": "validation_error",
+    "candidate": "validation_error"
+  },
+  "eval-18": {
+    "category": "invalid",
+    "expected": "validation_error",
+    "baseline": "validation_error",
+    "candidate": "validation_error"
+  },
+  "eval-19": {
+    "category": "invalid",
+    "expected": "validation_error",
+    "baseline": "validation_error",
+    "candidate": "validation_error"
+  },
+  "eval-20": {
+    "category": "invalid",
+    "expected": "validation_error",
+    "baseline": "validation_error",
+    "candidate": "validation_error"
+  }
+}

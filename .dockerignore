@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!requirements-container.txt
+!app/
+!app/*.py
+!pipeline/
+!pipeline/config.py
+!pipeline/train.py
+!pipeline/mlflow_model.py

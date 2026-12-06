@@ -1,0 +1,113 @@
+{
+  "image": "mlops-churn-api:local",
+  "architecture": "arm64",
+  "size_bytes": 831155192,
+  "container_state_health_user": "running healthy 10001",
+  "docker_ps": "mlops-churn-api-smoke Up 9 seconds (healthy) 127.0.0.1:8000->8000/tcp",
+  "http": {
+    "health": {
+      "status_code": 200,
+      "body": {
+        "status": "ready",
+        "request_id": "b69f5947-4672-4e85-b912-03da425c806c"
+      }
+    },
+    "version": {
+      "status_code": 200,
+      "body": {
+        "model_name": "customer-churn-model",
+        "model_version": "2",
+        "mlflow_run_id": "da65dd6ffa314d6188d1341b6aa62585",
+        "classification_threshold": 0.6,
+        "api_version": "1.0.0",
+        "git_commit": null,
+        "request_id": "51d0cb42-18fe-467a-9596-ff0351cbc4a7"
+      }
+    },
+    "predict": {
+      "status_code": 200,
+      "body": {
+        "churn": 0,
+        "churn_probability": 0.5933133531959368,
+        "classification_threshold": 0.6,
+        "model_version": "2",
+        "request_id": "32c52ba4-4c41-4071-acec-bb1dae56c739"
+      }
+    },
+    "invalid": {
+      "status_code": 422,
+      "body": {
+        "detail": "Invalid request",
+        "request_id": "bd2b3673-9a66-4b2f-a704-acee3ddc731f"
+      }
+    },
+    "docs": {
+      "status_code": 200,
+      "body": "Swagger UI HTML"
+    }
+  },
+  "local_inference": {
+    "churn": 0,
+    "churn_probability": 0.5933133531959368,
+    "model_version": "2",
+    "classification_threshold": 0.6
+  },
+  "inference_matches": true,
+  "tolerance": 1e-08,
+  "request_logs": [
+    {
+      "timestamp": "2026-12-05T12:02:06.087441+00:00",
+      "request_id": "b123cef1-98a7-471e-985a-8513690c3c57",
+      "method": "GET",
+      "endpoint": "/health",
+      "status_code": 200,
+      "latency_ms": 8.3,
+      "model_version": "2"
+    },
+    {
+      "timestamp": "2026-12-05T12:02:10.093700+00:00",
+      "request_id": "b69f5947-4672-4e85-b912-03da425c806c",
+      "method": "GET",
+      "endpoint": "/health",
+      "status_code": 200,
+      "latency_ms": 0.98,
+      "model_version": "2"
+    },
+    {
+      "timestamp": "2026-12-05T12:02:10.096060+00:00",
+      "request_id": "51d0cb42-18fe-467a-9596-ff0351cbc4a7",
+      "method": "GET",
+      "endpoint": "/version",
+      "status_code": 200,
+      "latency_ms": 0.67,
+      "model_version": "2"
+    },
+    {
+      "timestamp": "2026-12-05T12:02:10.102263+00:00",
+      "request_id": "32c52ba4-4c41-4071-acec-bb1dae56c739",
+      "method": "POST",
+      "endpoint": "/predict",
+      "status_code": 200,
+      "latency_ms": 4.94,
+      "model_version": "2"
+    },
+    {
+      "timestamp": "2026-12-05T12:02:10.103898+00:00",
+      "request_id": "bd2b3673-9a66-4b2f-a704-acee3ddc731f",
+      "method": "POST",
+      "endpoint": "/predict",
+      "status_code": 422,
+      "latency_ms": 0.29,
+      "model_version": "2"
+    },
+    {
+      "timestamp": "2026-12-05T12:02:10.105057+00:00",
+      "request_id": "7e5de2ee-cf4f-4002-8b39-f69ef6d3cc58",
+      "method": "GET",
+      "endpoint": "/docs",
+      "status_code": 200,
+      "latency_ms": 0.17,
+      "model_version": "2"
+    }
+  ]
+}

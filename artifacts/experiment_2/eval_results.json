@@ -1,0 +1,122 @@
+[
+  {
+    "id": "eval-01",
+    "category": "ordinary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-02",
+    "category": "ordinary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-03",
+    "category": "ordinary",
+    "expected": 1,
+    "prediction": 0
+  },
+  {
+    "id": "eval-04",
+    "category": "ordinary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-05",
+    "category": "ordinary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-06",
+    "category": "ordinary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-07",
+    "category": "ordinary",
+    "expected": 1,
+    "prediction": 1
+  },
+  {
+    "id": "eval-08",
+    "category": "ordinary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-09",
+    "category": "ordinary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-10",
+    "category": "ordinary",
+    "expected": 1,
+    "prediction": 0
+  },
+  {
+    "id": "eval-11",
+    "category": "ordinary",
+    "expected": 0,
+    "prediction": 1
+  },
+  {
+    "id": "eval-12",
+    "category": "ordinary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-13",
+    "category": "boundary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-14",
+    "category": "boundary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-15",
+    "category": "boundary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-16",
+    "category": "boundary",
+    "expected": 0,
+    "prediction": 0
+  },
+  {
+    "id": "eval-17",
+    "category": "invalid",
+    "expected": "validation_error",
+    "prediction": "validation_error"
+  },
+  {
+    "id": "eval-18",
+    "category": "invalid",
+    "expected": "validation_error",
+    "prediction": "validation_error"
+  },
+  {
+    "id": "eval-19",
+    "category": "invalid",
+    "expected": "validation_error",
+    "prediction": "validation_error"
+  },
+  {
+    "id": "eval-20",
+    "category": "invalid",
+    "expected": "validation_error",
+    "prediction": "validation_error"
+  }
+]
