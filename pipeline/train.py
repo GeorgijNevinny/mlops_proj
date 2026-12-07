@@ -80,7 +80,7 @@ def main():
     y = raw[TARGET].map({"No": 0, "Yes": 1})
     if y.isna().any():
         raise ValueError("Unknown target")
-    # Border cases are defined without model predictions: first four zero-tenure records.
+    # Для пограничных примеров берём первые четыре записи с нулевым сроком обслуживания.
     boundary = x.index[x.tenure == 0][:4].tolist()
     remaining = x.drop(index=boundary)
     _, ordinary = train_test_split(remaining.index, test_size=12, stratify=y.loc[remaining.index], random_state=RANDOM_STATE)

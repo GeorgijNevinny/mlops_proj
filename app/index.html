@@ -142,7 +142,7 @@
     const statusText = document.getElementById('status');
     const errorText = document.getElementById('error');
     const result = document.getElementById('result');
-    const percent = new Intl.NumberFormat('ru-RU', { style: 'percent', maximumFractionDigits: 2 });
+    const percent = new Intl.NumberFormat('ru-RU', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     form.addEventListener('input', () => {
       if (!result.hidden || !errorText.hidden) {
